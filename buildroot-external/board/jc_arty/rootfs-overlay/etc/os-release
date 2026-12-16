@@ -1,0 +1,6 @@
+NAME="basilOS"
+ID=basilos
+PRETTY_NAME="basilOS 0.1"
+VERSION_ID=0.1
+HOME_URL="%TODO: your GitHub repo URL"
+ANSI_COLOR="1;32"

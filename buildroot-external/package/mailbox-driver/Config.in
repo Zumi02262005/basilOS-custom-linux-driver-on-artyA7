@@ -1,0 +1,5 @@
+config BR2_PACKAGE_MAILBOX_DRIVER
+	bool "mailbox-driver"
+	depends on BR2_LINUX_KERNEL
+	help
+	  JC's platform driver for the LiteX SPI mailbox (/dev/mailbox).

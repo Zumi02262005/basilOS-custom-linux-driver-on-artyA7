@@ -1,0 +1,5 @@
+menu "JC Arty packages"
+source "$BR2_EXTERNAL_JC_ARTY_PATH/package/csv-parse/Config.in"
+source "$BR2_EXTERNAL_JC_ARTY_PATH/package/mailbox-driver/Config.in"
+source "$BR2_EXTERNAL_JC_ARTY_PATH/package/mailbox-logger/Config.in"
+endmenu

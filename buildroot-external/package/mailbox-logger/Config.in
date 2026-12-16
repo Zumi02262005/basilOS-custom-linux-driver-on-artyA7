@@ -1,0 +1,4 @@
+config BR2_PACKAGE_MAILBOX_LOGGER
+	bool "mailbox-logger"
+	help
+	  Reads /dev/mailbox and writes daily CSV files, optionally streaming over UDP.

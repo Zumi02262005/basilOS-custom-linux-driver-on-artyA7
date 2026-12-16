@@ -1,0 +1,39 @@
+// mailbox-overlay.dts - adds JC's SPI mailbox to the device tree LiteX generates.
+//
+// LiteX writes build/jc_arty/jc_arty.dts from csr.json. Rather than hand-editing
+// that file (it is regenerated on every build), apply this overlay:
+//
+//   ./make.py --board=jc_arty --variant=a7-100 --fdtoverlays=<path>/mailbox-overlay.dts ...
+//
+// or compile it yourself:
+//   dtc -@ -I dts -O dtb -o mailbox-overlay.dtbo mailbox-overlay.dts
+//   fdtoverlay -i jc_arty.dtb -o jc_arty_mbx.dtb mailbox-overlay.dtbo
+//
+// dtc prints reg_format / default #address-cells warnings for an overlay: normal, since
+// it cannot see the parent /soc node. The applied .dtb must compile without them.
+//
+// After applying, check with:  dtc -I dtb -O dts jc_arty_mbx.dtb | grep -A8 mailbox
+// On the board:                ls /proc/device-tree/soc/ ; cat /proc/device-tree/soc/mailbox*/compatible
+
+/dts-v1/;
+/plugin/;
+
+&{/soc} {
+	mailbox0: mailbox@0 {    /* %TODO(P4c): unit address after '@' = base address in hex, no 0x */
+		compatible = "jc,litex-mailbox";  /* must match the driver's of_match_table */
+
+		/* %TODO(P4c): reg = <base size>;
+		 *   base: the "mailbox" line under csr_base in build/jc_arty/csr.csv
+		 *   size: enough to cover every mailbox register (0x100 is plenty)
+		 *   The generated jc_arty.dts shows how other LiteX peripherals do it,
+		 *   e.g. the serial@... node. Copy its style (#address-cells is 1). */
+		reg = <0x0 0x100>;
+
+		interrupt-parent = <&intc0>;      /* the PLIC label LiteX uses */
+		/* %TODO(P4c): interrupts = <N>; N = "mailbox_interrupt" in csr.json "constants".
+		 *   Compare with how the uart node's interrupts value relates to uart_interrupt. */
+		interrupts = <0>;
+
+		status = "okay";
+	};
+};

@@ -1,0 +1,31 @@
+# LiteX / Vivado
+build/
+*.jou
+*.log
+.Xil/
+# Buildroot
+output/
+dl/
+# Kernel module builds
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+# Simulation
+sim_build/
+*.vcd
+*.fst
+results.xml
+__pycache__/
+# STM32CubeIDE
+stm32/**/Debug/
+stm32/**/Release/
+# Host
+phase0/csv_parse/csv_parse
+userspace/mailbox-logger/mailbox-logger
+*.csv

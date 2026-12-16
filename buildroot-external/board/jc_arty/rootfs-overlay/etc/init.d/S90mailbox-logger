@@ -1,0 +1,37 @@
+#!/bin/sh
+#
+# S90mailbox-logger - load the mailbox driver and start the logger at boot (Phase 5b).
+# BusyBox init runs /etc/init.d/S??* in order with "start", and with "stop" at shutdown.
+
+DAEMON=/usr/bin/mailbox-logger
+PIDFILE=/var/run/mailbox-logger.pid
+CONF=/etc/mailbox-logger.conf
+
+# Defaults, overridable in $CONF
+LOG_DIR=/var/log/sensors
+PC_HOST=
+PC_PORT=5005
+[ -r "$CONF" ] && . "$CONF"
+
+start() {
+	printf "Starting mailbox-logger: "
+	# %TODO(P5b): load the driver (modprobe mailbox) unless it is built in, then wait
+	#   until /dev/mailbox exists (a short loop with sleep, give up after ~5 s).
+	# %TODO(P5b): start the daemon in the background with start-stop-daemon:
+	#   start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON" -- -o "$LOG_DIR" ${PC_HOST:+-H $PC_HOST -p $PC_PORT}
+	#   and print OK or FAIL from its exit status.
+	echo "TODO"
+}
+
+stop() {
+	printf "Stopping mailbox-logger: "
+	start-stop-daemon -K -p "$PIDFILE" && rm -f "$PIDFILE"
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+}
+
+case "$1" in
+	start)   start ;;
+	stop)    stop ;;
+	restart) stop; sleep 1; start ;;
+	*) echo "Usage: $0 {start|stop|restart}"; exit 1 ;;
+esac

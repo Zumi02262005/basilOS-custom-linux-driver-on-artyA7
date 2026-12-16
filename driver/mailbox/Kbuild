@@ -1,0 +1,2 @@
+obj-m := mailbox.o
+ccflags-y += -I$(src)/../../common
