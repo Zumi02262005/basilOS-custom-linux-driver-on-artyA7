@@ -84,14 +84,16 @@ static inline uint8_t mbx_crc8(const uint8_t *data, size_t len)
 {
 	uint8_t crc = MBX_CRC8_INIT;
 
-	/* %TODO(P3): implement the bitwise CRC-8 loop.
-	 *   for each byte: crc ^= byte;
-	 *     repeat 8 times: if the top bit of crc is set,
-	 *       crc = (crc << 1) ^ poly, else crc <<= 1.
-	 *   Remember crc is 8 bits: mask or cast after the shift.
-	 * Test it against the check value above before using it anywhere. */
-	(void)data;
-	(void)len;
+	for (int i = 0; i < len; i++) {
+		crc ^= data[i];
+		for (int j = 0; j < 8; j++) {
+			if (crc & 0x80) {
+				crc = (crc << 1) ^ MBX_CRC8_POLY;
+			} else {
+				crc <<= 1;
+			}
+		}
+	};
 
 	return crc;
 }

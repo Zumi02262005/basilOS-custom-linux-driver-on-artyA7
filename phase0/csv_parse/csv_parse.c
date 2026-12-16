@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
+#include <inttypes.h>
 
 #include "../../common/mailbox_frame.h"
 
@@ -36,22 +37,41 @@ struct sample {
  */
 static int parse_line(const char *line, struct sample *out)
 {
-	/* %TODO(P0): parse the six comma-separated fields.
-	 * Two approaches, try both and keep the one you understand:
-	 *   1. sscanf(line, "%31[^,],%u,%lf,%lf,%u,%u", ...) and check it returned 6.
-	 *   2. copy the line, then strtok(copy, ",") field by field with strtoul/strtod,
-	 *      checking the end pointer each time.
-	 * Return -1 if any field is missing or not a number. */
-	(void)line;
-	(void)out;
-	return -1;
+	char *end;
+	char line_copy[MAX_LINE];
+	line_copy[sizeof(line_copy) - 1] = '\0';
+	char *token = strtok(strncpy(line_copy, line, sizeof(line_copy) - 1), ",");
+	if (!token) return -1;
+	out->timestamp[sizeof(out->timestamp) - 1] = '\0';
+	strncpy(out->timestamp, token, sizeof(out->timestamp) - 1);
+	token = strtok(NULL, ",");
+	if (!token) return -1;
+	out->seq = strtoul(token, &end, 10);
+	if (*end != '\0') return -1;
+	token = strtok(NULL, ",");
+	if (!token) return -1;
+	out->temp_c = strtod(token, &end);
+	if (*end != '\0') return -1;
+	token = strtok(NULL, ",");
+	if (!token) return -1;
+	out->humidity_pct = strtod(token, &end);
+	if (*end != '\0') return -1;
+	token = strtok(NULL, ",");
+	if (!token) return -1;
+	out->pressure_pa = strtoul(token, &end, 10);
+	if (*end != '\0') return -1;
+	token = strtok(NULL, ",");
+	if (!token) return -1;
+	out->flags = strtoul(token, &end, 10);
+	if (*end != '\0') return -1;
+	if (strtok(NULL, ",") != NULL) return -1;
+	return 0;
 }
 
 static void print_sample(const struct sample *s)
 {
-	/* %TODO(P0): print every field with a label, one sample per line,
-	 * e.g. "seq=17 t=25.34C rh=61.20% p=100912Pa flags=0x0 at 2026-..." */
-	(void)s;
+	printf("seq=%u t=%.2fC rh=%.2f%% p=%" PRIu32 "Pa flags=0x%X at %s\n",
+	       s->seq, s->temp_c, s->humidity_pct, s->pressure_pa, s->flags, s->timestamp);
 }
 
 static int crc_self_test(void)
@@ -74,8 +94,9 @@ int main(int argc, char **argv)
 
 	while (fgets(line, sizeof(line), stdin)) {
 		lineno++;
-		/* %TODO(P0): strip the trailing '\n' (look up strcspn), skip a header
-		 * line that starts with "timestamp", and skip empty lines. */
+		line[strcspn(line, "\n")] = '\0';
+		if (line[0] == '\0' || strncmp(line, "timestamp", 9) == 0)
+			continue;
 
 		if (parse_line(line, &s) < 0) {
 			fprintf(stderr, "line %u: malformed\n", lineno);
