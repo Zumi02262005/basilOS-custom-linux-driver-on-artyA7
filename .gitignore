@@ -29,3 +29,4 @@ stm32/**/Release/
 phase0/csv_parse/csv_parse
 userspace/mailbox-logger/mailbox-logger
 *.csv
+!phase0/csv_parse/sample.csv

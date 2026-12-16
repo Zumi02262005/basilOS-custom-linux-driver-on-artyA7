@@ -1,0 +1,5 @@
+timestamp_iso,seq,temp_c,humidity_pct,pressure_pa,flags
+2026-03-01T08:00:00Z,17,25.34,61.20,100912,0
+2026-03-01T08:00:00Z,18,25.36,61.18,100913,0
+this,line,is,broken
+2026-03-01T08:00:01Z,19,-1.50,99.99,100900,1
