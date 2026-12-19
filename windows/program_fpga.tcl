@@ -1,6 +1,7 @@
 # program_fpga.tcl - load a bitstream into the Arty over JTAG with Windows Vivado.
 #   vivado -mode batch -source program_fpga.tcl -tclargs jc_arty.bit
-# (scripts/program_fpga.sh runs this from WSL.) SRAM only: lost at power-off.
+# Fallback only: scripts/program_fpga.sh does the same from Linux with openFPGALoader.
+# SRAM only: lost at power-off.
 set bitfile [lindex $argv 0]
 open_hw_manager
 connect_hw_server

@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
-# program_fpga.sh - load the bitstream into the FPGA's SRAM (lost at power-off).
+# program_fpga.sh - load a bitstream into the FPGA's SRAM over JTAG (lost at power-off).
+#
+#   scripts/program_fpga.sh                 # this SoC's .bit (after import_bitstream.sh)
+#   scripts/program_fpga.sh some/other.bit  # e.g. the prebuilt one
+#
+# Runs on the Linux boot with openFPGALoader, so you don't need to reboot into Windows
+# just to load a bitstream. (Fallbacks: ./make.py ... --load uses OpenOCD; on Windows,
+# program_fpga.tcl is in the handoff folder: vivado -mode batch -source program_fpga.tcl -tclargs <bit>.)
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 BIT="${1:-$LOL_DIR/build/$BOARD/gateware/$BOARD.bit}"
+[ -f "$BIT" ] || { echo "no $BIT (run import_bitstream.sh, or pass a .bit)"; exit 1; }
 
-# Default: the Arty stays plugged into Windows and Windows Vivado programs it.
-WIN_DIR_W="$(wslpath -w "$WIN_BUILD_DIR/$BOARD")"
-cp "$REPO/windows/program_fpga.tcl" "$WIN_BUILD_DIR/$BOARD/"
-cmd.exe /c "cd /d $WIN_DIR_W && $VIVADO_WIN_BAT -mode batch -source program_fpga.tcl -tclargs $BOARD.bit"
-# Alternatives: Vivado Hardware Manager GUI (Open Target > Auto Connect > Program Device),
-# or openFPGALoader -b arty "$BIT" (macOS/Linux, or WSL after usbipd attach).
+openFPGALoader -b "$OFL_BOARD" "$BIT"
+echo "Loaded $BIT. Now: scripts/load_serial.sh  (press the Arty's PROG/RESET if the BIOS already timed out)"
 # %TODO(P5c): to keep the bitstream across power cycles, write it to the SPI flash
-#   (openFPGALoader -b arty -f <bit>). Read what that overwrites first.
+#   (openFPGALoader -b "$OFL_BOARD" -f <bit>). Read what that overwrites first.

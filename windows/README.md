@@ -1,20 +1,25 @@
 # Windows side
 
-Vivado runs natively on Windows; everything else (LiteX, Buildroot, dtc) runs in WSL2.
-The WSL scripts call Windows Vivado through `cmd.exe`, so you normally stay in the WSL shell:
+The laptop dual-boots. Everything runs on the Linux boot (Ubuntu 24.04) except Vivado,
+which only works on the Windows boot. So one bitstream build crosses the boots once:
 
-    scripts/build_gateware.sh     # make.py (WSL) -> export -> Vivado (Windows) -> .bit back in WSL
-    scripts/program_fpga.sh       # Windows Vivado programs the Arty over JTAG
+    Linux:    scripts/build_gateware.sh      make.py writes the Vivado project into $HANDOFF_DIR/<board>
+    Windows:  build_bitstream.bat            (in that folder) Vivado builds <board>.bit there
+    Linux:    scripts/import_bitstream.sh    brings the .bit and timing reports back
+              scripts/program_fpga.sh        openFPGALoader loads it over JTAG, no Windows needed
 
-Manual fallback, in a Windows terminal:
+`$HANDOFF_DIR` is a folder both boots can see; see docs/PHASE1.md step 2 for the options
+and the Fast Startup trap.
 
-    cd C:\arty_build\jc_arty
-    C:\Xilinx\Vivado\<version>\bin\vivado.bat -mode batch -source jc_arty.tcl
-    C:\Xilinx\Vivado\<version>\bin\vivado.bat -mode batch -source program_fpga.tcl -tclargs jc_arty.bit
+Files here:
+
+| File | What |
+| --- | --- |
+| build_bitstream.bat | Template. export_gateware.sh fills in the board name and copies it into the handoff folder. Set VIVADO in it once. |
+| program_fpga.tcl | Fallback: program the Arty from Windows Vivado (`vivado -mode batch -source program_fpga.tcl -tclargs arty.bit`). Normally program_fpga.sh does it from Linux. |
 
 Install: Vivado ML Standard (free). In the installer pick only Artix-7 under 7 Series
 devices to keep it near 30 GB, and include the cable drivers so the Arty's JTAG shows up.
 
-Serial console from Windows: the Arty appears as two COM ports; the higher-numbered one
-is usually the UART. Use PuTTY at 115200 8N1, or `litex_term` from Windows Python
-(`pip install litex`) after `scripts/export_to_windows.sh images`.
+Serial console from Windows (only if you ever need it there): the Arty appears as two COM
+ports; the higher-numbered one is usually the UART. PuTTY at 115200 8N1.

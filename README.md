@@ -25,11 +25,11 @@ When a TODO is done, delete the marker. Don't leave a `%TODO` in code that "work
 
 | Folder | What | Phase |
 | --- | --- | --- |
-| docs/ | SRS, ICD, SDD, test plan, build guide, lab notebook, basilOS style sheet | 0 onward |
+| docs/ | SRS, ICD, SDD, test plan, build guide, Phase 1 walkthrough, basilOS style sheet | 0 onward |
 | common/ | `mailbox_frame.h`: the SPI frame layout, shared by STM32, driver and logger | 3, 4 |
 | phase0/csv_parse/ | Warm-up C program: parse a CSV line into a struct, Makefile | 0 |
 | scripts/ | Build-host setup, gateware/Linux build, export to Windows, load, SD card, TODO check | 1 onward |
-| windows/ | Vivado-on-Windows notes and the JTAG programming .tcl | 1 onward |
+| windows/ | Windows-boot side: build_bitstream.bat (Vivado batch build), JTAG fallback .tcl | 1 onward |
 | gateware/ | LiteX target for your board, Pmod VGA + mailbox pin extensions, mailbox core, simulation | 1, 4c, 5a |
 | gateware/sv/ | Optional SystemVerilog mailbox + cocotb test | 6 |
 | devicetree/ | Device-tree overlay that adds the mailbox node | 4c, 4d |
@@ -50,9 +50,11 @@ Change the ICD first, then these files.
 
 ## Where things run
 
-LiteX, Buildroot and the kernel/driver builds run in WSL2 (Ubuntu 22.04). Vivado runs natively
-on Windows: `scripts/build_gateware.sh` generates the project in WSL, copies it to
-`C:\arty_build\`, and runs Windows Vivado through `cmd.exe`. See `windows/README.md`.
+The laptop dual-boots. LiteX, Buildroot, the kernel/driver builds, programming the FPGA and
+the serial console all run on the Linux boot (native Ubuntu 24.04). Only Vivado runs on the
+Windows boot: `scripts/build_gateware.sh` writes the Vivado project to a folder both boots
+can see, `build_bitstream.bat` builds it on Windows, and `scripts/import_bitstream.sh` brings
+the bitstream back. Phase 1 walkthrough: `docs/PHASE1.md`. See also `windows/README.md`.
 The STM32 project and the PC-side receiver run on the Mac.
 
 ## Status of the scaffolds

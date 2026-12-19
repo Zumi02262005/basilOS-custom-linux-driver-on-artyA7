@@ -19,4 +19,4 @@ make -j"$(nproc)"
 
 echo "Images in $BUILDROOT_DIR/output/images:"
 ls -l output/images
-# %TODO(P2): copy Image, rootfs.cpio and opensbi.bin to $LOL_DIR/images/ (where boot.json expects them).
+# %TODO(P2): copy Image, rootfs.cpio(.gz: check images/boot_ram0.json) and opensbi.bin to $LOL_DIR/images/ (where boot.json expects them).
