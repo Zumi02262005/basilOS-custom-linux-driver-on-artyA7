@@ -8,7 +8,7 @@ rem When it ends: reboot into Linux and run scripts/import_bitstream.sh.
 setlocal
 rem %TODO(P1): the real path of vivado.bat on your laptop. Typical installs:
 rem   C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat   or   C:\Xilinx\Vivado\2024.2\bin\vivado.bat
-set "VIVADO=C:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat"
+set "VIVADO=C:\Xilinx\Vivado\2022.2\bin\vivado.bat"
 set "BOARD=@BOARD@"
 
 rem Fall back to vivado.bat on PATH if the path above is wrong.

@@ -33,7 +33,7 @@ Open `stm32/` instructions in STM32CubeIDE on the Mac; see stm32/README.md.
 | Tool | Version |
 | --- | --- |
 | Ubuntu (build host) | 24.04.3, kernel 7.0.0-44 |
-| Vivado | 2025.2 |
+| Vivado | 2022.2 |
 | LiteX (git hash) | 0795032fc |
 | linux-on-litex-vexriscv (git hash) | 25a4a02 |
 | litex-boards (git hash) | 51a4f958
