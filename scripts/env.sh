@@ -23,8 +23,7 @@ export VARIANT="${VARIANT:-a7-100}"                              # make.py's Art
 #   a shared NTFS or exFAT data partition, e.g. /mnt/shared  (Windows sees it as D:\)
 #   a USB stick, e.g. /media/$USER/ARTY
 #   the Windows C: drive mounted read-write from Linux (needs Fast Startup off, no BitLocker)
-# %TODO(P1): pick one, mount it, and set the path.
-export HANDOFF_DIR="${HANDOFF_DIR:-/mnt/shared/arty_build}"
+export HANDOFF_DIR="${HANDOFF_DIR:-/media/zumi26/ARTY/arty_build}"
 
 # The Arty's FTDI chip shows up as two ports: ttyUSB0 = JTAG, ttyUSB1 = UART (usually).
 export SERIAL_PORT="${SERIAL_PORT:-/dev/ttyUSB1}"
