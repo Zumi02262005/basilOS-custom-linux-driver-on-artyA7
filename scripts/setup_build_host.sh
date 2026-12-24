@@ -18,9 +18,7 @@ sudo apt-get install -y \
     openfpgaloader openocd picocom default-jre \
     qemu-system-misc \
     gcc-riscv64-unknown-elf
-# %TODO(P1): open litex_setup.py, find riscv_gcc_install(), and write down which command
-#   `./litex_setup.py --gcc=riscv` runs on Ubuntu. (Hint: compare with the last line above.)
-#   Then check: riscv64-unknown-elf-gcc --version
+
 
 # Serial and JTAG without sudo: your user must be in "dialout" (reboot after).
 if ! grep -qw dialout <<< "$(id -nG "${USER:-$(id -un)}")"; then
@@ -42,8 +40,7 @@ chmod +x litex_setup.py
 
 # The reference project and Buildroot.
 [ -d "$LOL_DIR" ]       || git clone https://github.com/litex-hub/linux-on-litex-vexriscv "$LOL_DIR"
-[ -d "$BUILDROOT_DIR" ] || git clone https://gitlab.com/buildroot.org/buildroot.git "$BUILDROOT_DIR"
-# %TODO(P2): check out the Buildroot release the reference README names, and record it.
+[ -d "$BUILDROOT_DIR" ] || git clone --branch 2026.02.3 --depth 1 https://gitlab.com/buildroot.org/buildroot.git "$BUILDROOT_DIR"
 
 echo
 echo "Done. Next:"

@@ -38,6 +38,6 @@ Open `stm32/` instructions in STM32CubeIDE on the Mac; see stm32/README.md.
 | linux-on-litex-vexriscv (git hash) | 25a4a02 |
 | litex-boards (git hash) | 51a4f958
 | RISC-V GCC | 13.2.0 |
-| Buildroot | Phase 2 |
+| Buildroot | 2026.02.3 |
 | Kernel | Phase 2 |
 | STM32CubeIDE | 2.3.0 |
